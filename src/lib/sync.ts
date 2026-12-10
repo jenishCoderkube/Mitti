@@ -135,7 +135,10 @@ export async function runMittiSync(options: {
             areas_json: parsed.areas,
             items_json: parsed.items,
             observations_json: parsed.observations,
-            raw_json: detailRaw,
+            raw_json: {
+              ...detailRaw,
+              _feed: feedRow,
+            },
             synced_at: new Date().toISOString(),
           },
           { onConflict: "id" }
