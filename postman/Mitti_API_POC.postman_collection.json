@@ -1,0 +1,186 @@
+{
+  "info": {
+    "name": "Mitti (SafetyCulture) API - Spec Services POC",
+    "_postman_id": "a7f14b80-7f0c-4a4e-8d19-spec-mitti-poc",
+    "description": "Ready-to-test Postman collection for verifying Mitti sites, templates, users, inspections, media downloads, actions, issues, and webhooks.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "https://api.mitti.com" },
+    { "key": "MITTI_TOKEN", "value": "scapi_paste_your_token_here" },
+    { "key": "inspection_id", "value": "" },
+    { "key": "media_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Feed - Get Sites",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{MITTI_TOKEN}}" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/feed/sites?show_only_leaf_nodes=false&include_deleted=false",
+          "host": ["{{base_url}}"],
+          "path": ["feed", "sites"],
+          "query": [
+            { "key": "show_only_leaf_nodes", "value": "false" },
+            { "key": "include_deleted", "value": "false" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Feed - Get Templates",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{MITTI_TOKEN}}" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/feed/templates?archived=false",
+          "host": ["{{base_url}}"],
+          "path": ["feed", "templates"],
+          "query": [{ "key": "archived", "value": "false" }]
+        }
+      }
+    },
+    {
+      "name": "3. Feed - Get Users",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{MITTI_TOKEN}}" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/feed/users",
+          "host": ["{{base_url}}"],
+          "path": ["feed", "users"]
+        }
+      }
+    },
+    {
+      "name": "4. Feed - Get Inspections",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{MITTI_TOKEN}}" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/feed/inspections?limit=10&completed=true",
+          "host": ["{{base_url}}"],
+          "path": ["feed", "inspections"],
+          "query": [
+            { "key": "limit", "value": "10" },
+            { "key": "completed", "value": "true" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Inspections - Get Inspection Details (with Media URLs)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{MITTI_TOKEN}}" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/inspections/v1/inspections/{{inspection_id}}/details?include_media_url=true",
+          "host": ["{{base_url}}"],
+          "path": ["inspections", "v1", "inspections", "{{inspection_id}}", "details"],
+          "query": [{ "key": "include_media_url", "value": "true" }]
+        }
+      }
+    },
+    {
+      "name": "6. Inspections - Legacy Audit Details",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{MITTI_TOKEN}}" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/audits/{{inspection_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["audits", "{{inspection_id}}"]
+        }
+      }
+    },
+    {
+      "name": "7. Media - Get Signed Download URL",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{MITTI_TOKEN}}" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/media/v1/download/{{media_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["media", "v1", "download", "{{media_id}}"]
+        }
+      }
+    },
+    {
+      "name": "8. Tasks - List Actions",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{MITTI_TOKEN}}" },
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"page_size\": 20\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/tasks/v1/actions/list",
+          "host": ["{{base_url}}"],
+          "path": ["tasks", "v1", "actions", "list"]
+        }
+      }
+    },
+    {
+      "name": "9. Tasks - List Issues (Incidents)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{MITTI_TOKEN}}" },
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"page_size\": 20\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/tasks/v1/incidents/list",
+          "host": ["{{base_url}}"],
+          "path": ["tasks", "v1", "incidents", "list"]
+        }
+      }
+    },
+    {
+      "name": "10. Webhooks - List Registered Webhooks",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{MITTI_TOKEN}}" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/webhooks/v1/webhooks",
+          "host": ["{{base_url}}"],
+          "path": ["webhooks", "v1", "webhooks"]
+        }
+      }
+    }
+  ]
+}
